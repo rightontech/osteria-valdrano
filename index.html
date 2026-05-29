@@ -6,51 +6,45 @@
     <title>Osteria Valdrano — Dal 1962, Trastevere, Roma</title>
     <meta
       name="description"
-      content="Dal 1962, cucina romana autentica nel cuore di Trastevere. Terza generazione della famiglia Valdrano."
+      content="Cucina Romana Autentica dal 1962. Via della Paglia 14, Trastevere, Roma. Prenota il tuo tavolo."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Lato:wght@300;400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap"
       rel="stylesheet"
     />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;1,300;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"
+      defer
+    ></script>
     <style>
-      /* ============================================================
-       CUSTOM PROPERTIES
-    ============================================================ */
       :root {
-        --color-cream: #f5f0e8;
-        --color-terracotta: #c1694f;
-        --color-terracotta-dark: #a0513a;
-        --color-near-black: #1a1208;
-        --color-near-black-90: rgba(26, 18, 8, 0.9);
-        --color-warm-mid: #3d1f0d;
-        --color-text-muted: #6b5540;
-        --color-border: rgba(193, 105, 79, 0.25);
-        --color-white: #ffffff;
-        --color-cream-glass: rgba(245, 240, 232, 0.08);
-
-        --font-display: "Cormorant Garamond", Georgia, serif;
-        --font-body: "Lato", sans-serif;
-
-        --section-pad: 7rem 2rem;
-        --max-width: 1140px;
-        --nav-height: 72px;
-        --radius-sm: 3px;
+        --bg: #0d0b09;
+        --surface: #171310;
+        --card: #1e1916;
+        --text: #e8dcc8;
+        --muted: #9a8f80;
+        --terra: #b85c38;
+        --terra-light: #d4725a;
+        --rule: rgba(184, 92, 56, 0.3);
+        --border: rgba(232, 220, 200, 0.08);
       }
 
-      /* ============================================================
-       RESET & BASE
-    ============================================================ */
       *,
       *::before,
       *::after {
-        box-sizing: border-box;
         margin: 0;
         padding: 0;
+        box-sizing: border-box;
       }
 
       html {
@@ -58,1801 +52,1416 @@
       }
 
       body {
-        background-color: var(--color-cream);
-        color: var(--color-near-black);
-        font-family: var(--font-body);
-        font-size: 16px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Source Serif 4", serif;
+        font-weight: 400;
         line-height: 1.7;
-        -webkit-font-smoothing: antialiased;
         overflow-x: hidden;
       }
 
-      img {
-        display: block;
-        max-width: 100%;
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      /* ============================================================
-       NAV
-    ============================================================ */
-      .nav {
+      /* ─── NAV ─── */
+      nav {
         position: fixed;
         top: 0;
         left: 0;
         right: 0;
-        z-index: 1000;
-        height: var(--nav-height);
+        z-index: 100;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 0 2.5rem;
+        padding: 22px 48px;
         transition:
-          background-color 0.4s ease,
+          background 0.4s ease,
           border-bottom 0.4s ease;
       }
 
-      .nav.scrolled {
-        background-color: var(--color-cream);
-        border-bottom: 1px solid var(--color-border);
+      nav.scrolled {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
       }
 
-      .nav-links {
+      .nav-left,
+      .nav-right {
         display: flex;
-        gap: 2.2rem;
-        list-style: none;
+        gap: 36px;
+        align-items: center;
       }
 
-      .nav-links a {
-        font-family: var(--font-body);
-        font-size: 0.72rem;
-        font-weight: 400;
-        letter-spacing: 0.15em;
+      .nav-left a,
+      .nav-right a {
+        color: var(--text);
+        text-decoration: none;
+        font-family: "Source Serif 4", serif;
+        font-size: 13px;
+        letter-spacing: 0.18em;
         text-transform: uppercase;
-        color: var(--color-cream);
-        transition:
-          color 0.25s ease,
-          opacity 0.25s ease;
-        opacity: 0.88;
+        opacity: 0.8;
+        transition: opacity 0.2s;
       }
 
-      .nav.scrolled .nav-links a {
-        color: var(--color-near-black);
-      }
-
-      .nav-links a:hover {
+      .nav-left a:hover,
+      .nav-right a:hover {
         opacity: 1;
-        color: var(--color-terracotta);
       }
 
-      .nav-brand {
-        font-family: var(--font-display);
-        font-size: 1.35rem;
-        font-weight: 400;
-        letter-spacing: 0.12em;
-        color: var(--color-cream);
+      .nav-center {
         position: absolute;
         left: 50%;
         transform: translateX(-50%);
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 20px;
+        color: var(--text);
+        letter-spacing: 0.06em;
         white-space: nowrap;
-        transition: color 0.4s ease;
-      }
-
-      .nav.scrolled .nav-brand {
-        color: var(--color-near-black);
+        text-decoration: none;
       }
 
       /* Hamburger */
-      .nav-hamburger {
+      .hamburger {
         display: none;
         flex-direction: column;
         gap: 5px;
+        cursor: pointer;
         background: none;
         border: none;
-        cursor: pointer;
         padding: 4px;
-        z-index: 1100;
+        z-index: 200;
       }
 
-      .nav-hamburger span {
+      .hamburger span {
         display: block;
-        width: 22px;
+        width: 24px;
         height: 1.5px;
-        background: var(--color-cream);
+        background: var(--text);
         transition: all 0.3s ease;
+        transform-origin: center;
       }
 
-      .nav.scrolled .nav-hamburger span {
-        background: var(--color-near-black);
-      }
-
-      .nav-hamburger.open span:nth-child(1) {
+      .hamburger.open span:nth-child(1) {
         transform: translateY(6.5px) rotate(45deg);
+        background: var(--terra);
       }
-      .nav-hamburger.open span:nth-child(2) {
+
+      .hamburger.open span:nth-child(2) {
         opacity: 0;
       }
-      .nav-hamburger.open span:nth-child(3) {
+
+      .hamburger.open span:nth-child(3) {
         transform: translateY(-6.5px) rotate(-45deg);
+        background: var(--terra);
       }
 
-      /* Mobile overlay menu */
-      .nav-mobile-overlay {
+      .mobile-menu {
         display: none;
         position: fixed;
         inset: 0;
-        background-color: var(--color-near-black);
-        z-index: 900;
+        background: var(--surface);
+        z-index: 150;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 2.5rem;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.4s ease;
+        gap: 36px;
       }
 
-      .nav-mobile-overlay.open {
-        opacity: 1;
-        pointer-events: all;
+      .mobile-menu.open {
+        display: flex;
       }
 
-      .nav-mobile-overlay a {
-        font-family: var(--font-display);
-        font-size: 2.2rem;
-        font-weight: 400;
-        color: var(--color-cream);
-        letter-spacing: 0.05em;
+      .mobile-menu a {
+        color: var(--text);
+        text-decoration: none;
+        font-family: "Playfair Display", serif;
+        font-size: 28px;
+        font-style: italic;
+        letter-spacing: 0.06em;
         transition: color 0.2s;
       }
 
-      .nav-mobile-overlay a:hover {
-        color: var(--color-terracotta);
+      .mobile-menu a:hover {
+        color: var(--terra);
       }
 
-      /* ============================================================
-       HERO
-    ============================================================ */
+      /* ─── HERO ─── */
+      @keyframes breathe {
+        0%,
+        100% {
+          opacity: 0.04;
+        }
+        50% {
+          opacity: 0.1;
+        }
+      }
+
       .hero {
         position: relative;
-        width: 100%;
         min-height: 100vh;
         display: flex;
         align-items: center;
         justify-content: center;
+        background: var(--bg);
         overflow: hidden;
-        background: radial-gradient(
-          ellipse at 50% 50%,
-          var(--color-warm-mid) 0%,
-          #2b1208 45%,
-          var(--color-near-black) 100%
-        );
       }
 
-      /* SVG grain overlay */
-      .hero::before {
-        content: "";
+      .hero-glow {
         position: absolute;
         inset: 0;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23grain)' opacity='0.07'/%3E%3C/svg%3E");
-        background-size: 300px 300px;
-        opacity: 0.55;
+        background: radial-gradient(
+          ellipse 60% 50% at 50% 50%,
+          var(--terra),
+          transparent
+        );
+        animation: breathe 8s ease-in-out infinite;
         pointer-events: none;
         z-index: 1;
       }
 
-      /* Breathing pulse overlay */
-      .hero-pulse {
+      .hero::after {
+        content: "";
         position: absolute;
         inset: 0;
-        background: radial-gradient(
-          ellipse at 50% 40%,
-          rgba(193, 105, 79, 0.08) 0%,
-          transparent 70%
-        );
-        animation: breathe 8s ease-in-out infinite;
-        z-index: 2;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
         pointer-events: none;
-      }
-
-      @keyframes breathe {
-        0%,
-        100% {
-          opacity: 0.85;
-        }
-        50% {
-          opacity: 0.95;
-        }
+        z-index: 2;
       }
 
       .hero-content {
         position: relative;
         z-index: 3;
         text-align: center;
-        padding: 2rem;
-        max-width: 780px;
-      }
-
-      .hero-ornament {
         display: flex;
+        flex-direction: column;
         align-items: center;
-        justify-content: center;
-        gap: 1rem;
-        margin-bottom: 1.6rem;
-        opacity: 0;
+        gap: 0;
+        padding: 0 24px;
       }
 
-      .hero-ornament-line {
-        width: 48px;
+      .hero-rule {
+        width: 80px;
         height: 1px;
-        background: rgba(193, 105, 79, 0.6);
-      }
-
-      .hero-ornament-diamond {
-        width: 5px;
-        height: 5px;
-        background: var(--color-terracotta);
-        transform: rotate(45deg);
+        background: var(--terra);
+        margin-bottom: 28px;
       }
 
       .hero-title {
-        font-family: var(--font-display);
-        font-size: clamp(3.2rem, 8vw, 7rem);
-        font-weight: 600;
-        letter-spacing: 0.06em;
-        color: var(--color-cream);
-        line-height: 1;
-        margin-bottom: 1rem;
-        opacity: 0;
-        transform: translateY(28px);
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        font-size: clamp(38px, 6vw, 68px);
+        letter-spacing: 0.18em;
+        color: var(--text);
+        line-height: 1.1;
+        margin-bottom: 28px;
       }
 
-      .hero-founded {
-        font-family: var(--font-display);
-        font-size: 0.85rem;
-        font-weight: 600;
-        letter-spacing: 0.3em;
+      .hero-rule-bottom {
+        width: 80px;
+        height: 1px;
+        background: var(--terra);
+        margin-bottom: 24px;
+      }
+
+      .hero-year {
+        font-family: "Source Serif 4", serif;
+        font-size: 13px;
+        letter-spacing: 0.35em;
+        font-variant: small-caps;
         text-transform: uppercase;
-        color: var(--color-terracotta);
-        margin-bottom: 1.1rem;
-        opacity: 0;
+        color: var(--muted);
+        margin-bottom: 14px;
       }
 
       .hero-tagline {
-        font-family: var(--font-display);
-        font-size: clamp(1.25rem, 2.8vw, 1.8rem);
+        font-family: "Playfair Display", serif;
         font-style: italic;
-        font-weight: 400;
-        color: rgba(245, 240, 232, 0.8);
+        font-size: 17px;
+        color: var(--terra);
         letter-spacing: 0.04em;
-        margin-bottom: 2.8rem;
-        opacity: 0;
+        margin-bottom: 52px;
       }
 
       .hero-ctas {
         display: flex;
-        gap: 1.2rem;
-        justify-content: center;
+        gap: 20px;
         flex-wrap: wrap;
-        opacity: 0;
+        justify-content: center;
       }
 
-      .btn {
+      .btn-primary {
         display: inline-block;
-        font-family: var(--font-body);
-        font-size: 0.72rem;
-        font-weight: 700;
+        padding: 14px 32px;
+        background: var(--terra);
+        color: var(--text);
+        text-decoration: none;
+        font-family: "Source Serif 4", serif;
+        font-size: 13px;
         letter-spacing: 0.18em;
         text-transform: uppercase;
-        padding: 0.9rem 2.4rem;
-        border-radius: var(--radius-sm);
-        cursor: pointer;
-        transition: all 0.28s ease;
+        transition: background 0.25s ease;
       }
 
-      .btn-terracotta {
-        background: var(--color-terracotta);
-        color: var(--color-cream);
-        border: 1.5px solid var(--color-terracotta);
+      .btn-primary:hover {
+        background: var(--terra-light);
       }
 
-      .btn-terracotta:hover {
-        background: var(--color-terracotta-dark);
-        border-color: var(--color-terracotta-dark);
-        transform: translateY(-1px);
+      .btn-outline {
+        display: inline-block;
+        padding: 14px 32px;
+        border: 1px solid var(--text);
+        color: var(--text);
+        text-decoration: none;
+        font-family: "Source Serif 4", serif;
+        font-size: 13px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        transition:
+          border-color 0.25s,
+          color 0.25s;
       }
 
-      .btn-outline-cream {
-        background: transparent;
-        color: var(--color-cream);
-        border: 1.5px solid rgba(245, 240, 232, 0.55);
+      .btn-outline:hover {
+        border-color: var(--terra-light);
+        color: var(--terra-light);
       }
 
-      .btn-outline-cream:hover {
-        background: rgba(245, 240, 232, 0.08);
-        border-color: rgba(245, 240, 232, 0.9);
-        transform: translateY(-1px);
+      /* ─── LA NOSTRA STORIA ─── */
+      #storia {
+        position: relative;
+        padding: 120px 0;
+        overflow: hidden;
       }
 
-      .btn-outline-terracotta {
-        background: transparent;
-        color: var(--color-terracotta);
-        border: 1.5px solid var(--color-terracotta);
-      }
-
-      .btn-outline-terracotta:hover {
-        background: var(--color-terracotta);
-        color: var(--color-cream);
-        transform: translateY(-1px);
-      }
-
-      /* ============================================================
-       SCROLL INDICATOR
-    ============================================================ */
-      .hero-scroll {
+      .storia-bg {
         position: absolute;
-        bottom: 2.5rem;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 3;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.5rem;
-        opacity: 0.5;
+        inset: 0;
+        background-image: url("https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1400&auto=format&fit=crop&q=80");
+        background-size: cover;
+        background-position: center;
+        filter: brightness(0.35);
+        z-index: 0;
       }
 
-      .hero-scroll span {
-        font-family: var(--font-body);
-        font-size: 0.65rem;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--color-cream);
+      .storia-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.82);
+        z-index: 1;
       }
 
-      .hero-scroll-line {
-        width: 1px;
-        height: 36px;
-        background: linear-gradient(
-          to bottom,
-          var(--color-terracotta),
-          transparent
-        );
-        animation: scrollline 2s ease-in-out infinite;
-      }
-
-      @keyframes scrollline {
-        0%,
-        100% {
-          transform: scaleY(1);
-          transform-origin: top;
-        }
-        50% {
-          transform: scaleY(0.4);
-          transform-origin: top;
-        }
-      }
-
-      /* ============================================================
-       SECTION UTILITIES
-    ============================================================ */
-      .section-inner {
-        max-width: var(--max-width);
+      .storia-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 1100px;
         margin: 0 auto;
-        padding: var(--section-pad);
-      }
-
-      .section-label {
-        font-family: var(--font-body);
-        font-size: 0.68rem;
-        font-weight: 700;
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-        color: var(--color-terracotta);
-        margin-bottom: 1.2rem;
-        display: flex;
-        align-items: center;
-        gap: 0.8rem;
-      }
-
-      .section-label::after {
-        content: "";
-        display: block;
-        width: 32px;
-        height: 1px;
-        background: var(--color-terracotta);
-        opacity: 0.5;
-      }
-
-      .section-heading {
-        font-family: var(--font-display);
-        font-size: clamp(2.4rem, 5vw, 4rem);
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        color: var(--color-near-black);
-        line-height: 1.08;
-      }
-
-      .section-divider {
-        width: 56px;
-        height: 2px;
-        background: var(--color-terracotta);
-        margin: 2rem 0;
-      }
-
-      /* ============================================================
-       LA NOSTRA STORIA
-    ============================================================ */
-      #la-storia {
-        background: var(--color-cream);
-      }
-
-      .storia-grid {
+        padding: 0 48px;
         display: grid;
-        grid-template-columns: 1fr 1.45fr;
-        gap: 5rem;
+        grid-template-columns: 40% 60%;
+        gap: 80px;
         align-items: start;
       }
 
       .storia-left {
-        position: sticky;
-        top: calc(var(--nav-height) + 2rem);
+        padding-top: 8px;
       }
 
-      .storia-pull-quote {
-        font-family: var(--font-display);
-        font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      .storia-pull {
+        font-family: "Playfair Display", serif;
         font-style: italic;
-        font-weight: 400;
-        color: var(--color-terracotta);
-        line-height: 1.3;
-        margin-bottom: 0.5rem;
-      }
-
-      .storia-pull-translation {
-        font-family: var(--font-body);
-        font-size: 0.78rem;
-        font-weight: 300;
-        letter-spacing: 0.08em;
-        color: var(--color-text-muted);
-        text-transform: uppercase;
-        margin-bottom: 2.2rem;
-      }
-
-      .storia-rule {
-        width: 100%;
-        height: 1.5px;
-        background: linear-gradient(
-          to right,
-          var(--color-terracotta),
-          transparent
-        );
-        margin-bottom: 2.5rem;
-      }
-
-      .storia-founded-note {
-        font-family: var(--font-display);
-        font-size: 1rem;
-        font-style: italic;
-        color: var(--color-text-muted);
+        font-size: 1.8rem;
         line-height: 1.5;
+        color: var(--terra);
+        margin-bottom: 40px;
+      }
+
+      .storia-left-rule {
+        width: 40px;
+        height: 1px;
+        background: var(--terra);
       }
 
       .storia-right p {
-        font-size: 1.02rem;
-        line-height: 1.85;
-        color: var(--color-near-black);
-        margin-bottom: 1.8rem;
+        font-family: "Source Serif 4", serif;
+        font-size: 16px;
+        line-height: 1.9;
+        color: var(--text);
+        margin-bottom: 28px;
       }
 
       .storia-right p:last-child {
         margin-bottom: 0;
       }
 
-      /* ============================================================
-       I NOSTRI PIATTI
-    ============================================================ */
-      #i-piatti {
-        background: #f0ebe0;
+      /* ─── I NOSTRI PIATTI ─── */
+      #menu {
+        background: var(--surface);
+        padding: 120px 0;
       }
 
-      .piatti-header {
+      .section-header {
         text-align: center;
-        margin-bottom: 4rem;
+        margin-bottom: 72px;
+        padding: 0 24px;
       }
 
-      .piatti-header .section-label {
-        justify-content: center;
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        font-size: clamp(32px, 4vw, 52px);
+        letter-spacing: 0.08em;
+        color: var(--text);
+        margin-bottom: 18px;
       }
 
-      .piatti-header .section-label::after {
-        display: none;
+      .section-subtitle {
+        font-family: "Source Serif 4", serif;
+        font-style: italic;
+        font-size: 17px;
+        color: var(--muted);
       }
 
-      .piatti-header .section-label::before {
-        content: "";
-        display: block;
-        width: 32px;
-        height: 1px;
-        background: var(--color-terracotta);
-        opacity: 0.5;
-      }
-
-      .piatti-grid {
+      .dishes-grid {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 48px;
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 1.8rem;
+        gap: 24px;
       }
 
-      .piatto-card {
-        background: var(--color-cream);
-        padding: 2.2rem 2rem;
-        border-radius: var(--radius-sm);
+      .dish-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        padding: 36px 32px;
         position: relative;
         overflow: hidden;
-        transition:
-          transform 0.3s ease,
-          box-shadow 0.3s ease;
+        transition: border-color 0.3s ease;
       }
 
-      .piatto-card::after {
+      .dish-card::before {
         content: "";
         position: absolute;
-        bottom: 0;
         left: 0;
-        width: 0;
-        height: 2px;
-        background: var(--color-terracotta);
-        transition: width 0.45s ease;
+        top: 0;
+        width: 3px;
+        height: 0;
+        background: var(--terra);
+        transition: height 0.4s ease;
       }
 
-      .piatto-card:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 12px 40px rgba(26, 18, 8, 0.08);
+      .dish-card:hover::before {
+        height: 100%;
       }
 
-      .piatto-card:hover::after {
-        width: 100%;
+      .dish-card:hover {
+        border-color: var(--rule);
       }
 
-      .piatto-name {
-        font-family: var(--font-display);
-        font-size: 1.45rem;
+      .dish-name {
+        font-family: "Playfair Display", serif;
         font-style: italic;
-        font-weight: 400;
-        color: var(--color-near-black);
-        margin-bottom: 0.55rem;
-        line-height: 1.2;
+        font-size: 22px;
+        color: var(--text);
+        margin-bottom: 14px;
+        line-height: 1.3;
       }
 
-      .piatto-desc {
-        font-family: var(--font-body);
-        font-size: 0.88rem;
-        font-weight: 300;
-        color: var(--color-text-muted);
-        line-height: 1.6;
-        margin-bottom: 1.2rem;
+      .dish-desc {
+        font-family: "Source Serif 4", serif;
+        font-size: 14.5px;
+        line-height: 1.8;
+        color: var(--muted);
+        margin-bottom: 24px;
       }
 
-      .piatto-price {
-        font-family: var(--font-body);
-        font-size: 0.8rem;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        color: var(--color-terracotta);
+      .dish-price {
+        font-family: "Playfair Display", serif;
+        font-size: 18px;
+        color: var(--terra);
+        letter-spacing: 0.04em;
       }
 
-      /* ============================================================
-       IL SALONE PRIVATO
-    ============================================================ */
-      #salone-privato {
-        background: linear-gradient(
-          135deg,
-          var(--color-terracotta) 0%,
-          #8b3a24 40%,
-          var(--color-near-black) 100%
-        );
+      /* ─── CANDLELIT PHOTO ─── */
+      #photo-break {
         position: relative;
+        height: 60vh;
+        min-height: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         overflow: hidden;
       }
 
-      #salone-privato::before {
-        content: "";
+      .photo-break-bg {
         position: absolute;
         inset: 0;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23grain)' opacity='0.06'/%3E%3C/svg%3E");
-        background-size: 300px 300px;
-        opacity: 0.4;
-        pointer-events: none;
+        background-image: url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&auto=format&fit=crop&q=80");
+        background-size: cover;
+        background-position: center;
+        filter: brightness(0.35);
+      }
+
+      .photo-break-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+      }
+
+      .photo-break-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 0 24px;
+      }
+
+      .photo-break-quote {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: clamp(24px, 3.5vw, 44px);
+        color: var(--text);
+        line-height: 1.4;
+        margin-bottom: 18px;
+      }
+
+      .photo-break-attr {
+        font-family: "Source Serif 4", serif;
+        font-size: 13px;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      /* ─── IL SALONE PRIVATO ─── */
+      #salone {
+        background: var(--bg);
+        padding: 120px 24px;
+        text-align: center;
       }
 
       .salone-inner {
-        position: relative;
-        z-index: 1;
-        max-width: 720px;
+        max-width: 700px;
         margin: 0 auto;
-        padding: var(--section-pad);
-        text-align: center;
       }
 
-      .salone-inner .section-label {
-        color: rgba(245, 240, 232, 0.6);
+      .salone-rules {
+        display: flex;
+        align-items: center;
         justify-content: center;
+        gap: 20px;
+        margin-bottom: 36px;
       }
 
-      .salone-inner .section-label::after {
-        background: rgba(245, 240, 232, 0.4);
+      .salone-rules span {
+        width: 60px;
+        height: 1px;
+        background: var(--terra);
+        display: block;
       }
 
-      .salone-heading {
-        font-family: var(--font-display);
-        font-size: clamp(2.6rem, 5.5vw, 4.5rem);
-        font-weight: 600;
-        color: var(--color-cream);
-        letter-spacing: 0.05em;
-        margin-bottom: 1.2rem;
-        line-height: 1.05;
-      }
-
-      .salone-sub {
-        font-family: var(--font-display);
-        font-size: 1.25rem;
-        font-style: italic;
-        color: rgba(245, 240, 232, 0.82);
-        margin-bottom: 2rem;
-        line-height: 1.5;
+      .salone-rules h2 {
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        font-size: clamp(28px, 3.5vw, 44px);
+        letter-spacing: 0.1em;
+        color: var(--text);
       }
 
       .salone-body {
-        font-family: var(--font-body);
-        font-size: 0.96rem;
-        color: rgba(245, 240, 232, 0.7);
-        line-height: 1.8;
-        margin-bottom: 2.8rem;
+        font-family: "Source Serif 4", serif;
+        font-size: 16px;
+        line-height: 1.9;
+        color: var(--muted);
+        margin-bottom: 48px;
       }
 
-      .salone-body a {
-        color: rgba(245, 240, 232, 0.9);
-        border-bottom: 1px solid rgba(245, 240, 232, 0.3);
-        transition: border-color 0.2s;
+      .btn-outline-terra {
+        display: inline-block;
+        padding: 14px 36px;
+        border: 1px solid var(--terra);
+        color: var(--terra);
+        text-decoration: none;
+        font-family: "Source Serif 4", serif;
+        font-size: 13px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        transition:
+          background 0.25s,
+          color 0.25s;
       }
 
-      .salone-body a:hover {
-        border-color: rgba(245, 240, 232, 0.8);
+      .btn-outline-terra:hover {
+        background: var(--terra);
+        color: var(--text);
       }
 
-      .salone-ornament {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 1rem;
-        margin: 2rem 0;
+      /* ─── OSPITI ─── */
+      #ospiti {
+        background: var(--surface);
+        padding: 120px 0;
       }
 
-      .salone-ornament-line {
-        width: 64px;
-        height: 1px;
-        background: rgba(245, 240, 232, 0.3);
+      .ospiti-subtitle {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 17px;
+        color: var(--muted);
+        margin-top: 8px;
       }
 
-      .salone-ornament-diamond {
-        width: 6px;
-        height: 6px;
-        background: rgba(245, 240, 232, 0.6);
-        transform: rotate(45deg);
-      }
-
-      /* ============================================================
-       TESTIMONIALS
-    ============================================================ */
-      #testimonials {
-        background: var(--color-cream);
-      }
-
-      .testimonials-header {
-        text-align: center;
-        margin-bottom: 4rem;
-      }
-
-      .testimonials-grid {
+      .reviews-grid {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 48px;
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 2.2rem;
+        gap: 24px;
       }
 
-      .testimonial-card {
-        padding: 2.4rem 2rem;
-        border: 1px solid var(--color-border);
-        border-radius: var(--radius-sm);
-        position: relative;
+      .review-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        padding: 40px 36px;
       }
 
-      .testimonial-quote-mark {
-        font-family: var(--font-display);
-        font-size: 5rem;
-        line-height: 0.7;
-        color: var(--color-terracotta);
-        margin-bottom: 1rem;
-        opacity: 0.4;
-      }
-
-      .testimonial-text {
-        font-family: var(--font-display);
-        font-size: 1.1rem;
-        font-style: italic;
-        line-height: 1.75;
-        color: var(--color-near-black);
-        margin-bottom: 1.8rem;
-      }
-
-      .testimonial-author {
-        font-family: var(--font-body);
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--color-text-muted);
-      }
-
-      .testimonial-date {
+      .review-mark {
+        font-family: "Playfair Display", serif;
+        font-size: 72px;
+        line-height: 0.6;
+        color: var(--terra);
+        margin-bottom: 28px;
         display: block;
-        margin-top: 0.3rem;
-        font-weight: 300;
-        letter-spacing: 0.08em;
-        color: var(--color-terracotta);
         opacity: 0.7;
       }
 
-      /* ============================================================
-       VIENI A TROVARCI
-    ============================================================ */
-      #vieni {
-        background: #f0ebe0;
+      .review-quote {
+        font-family: "Source Serif 4", serif;
+        font-style: italic;
+        font-size: 15.5px;
+        line-height: 1.85;
+        color: var(--text);
+        margin-bottom: 28px;
       }
 
-      .vieni-grid {
+      .review-attr {
+        font-family: "Playfair Display", serif;
+        font-size: 13px;
+        font-variant: small-caps;
+        letter-spacing: 0.12em;
+        color: var(--terra);
+      }
+
+      /* ─── VIENI A TROVARCI ─── */
+      #contatti {
+        background: var(--bg);
+        padding: 120px 0;
+      }
+
+      .contatti-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 48px;
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 5rem;
+        gap: 80px;
         align-items: start;
       }
 
-      .contact-block h3 {
-        font-family: var(--font-display);
-        font-size: 1.3rem;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        color: var(--color-near-black);
-        margin-bottom: 0.4rem;
+      .contatti-heading {
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        font-size: clamp(28px, 3.5vw, 44px);
+        letter-spacing: 0.08em;
+        color: var(--text);
+        margin-bottom: 48px;
       }
 
-      .contact-block p,
-      .contact-block address {
-        font-style: normal;
-        font-size: 0.95rem;
-        line-height: 1.8;
-        color: var(--color-text-muted);
-        margin-bottom: 0.2rem;
+      .contatti-label {
+        font-family: "Source Serif 4", serif;
+        font-size: 11px;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: var(--terra);
+        margin-bottom: 8px;
+        margin-top: 28px;
       }
 
-      .contact-block a {
-        color: var(--color-terracotta);
-        border-bottom: 1px solid transparent;
+      .contatti-label:first-of-type {
+        margin-top: 0;
+      }
+
+      .contatti-value {
+        font-family: "Source Serif 4", serif;
+        font-size: 15.5px;
+        line-height: 1.7;
+        color: var(--text);
+      }
+
+      .contatti-value a {
+        color: var(--text);
+        text-decoration: none;
+        border-bottom: 1px solid var(--rule);
         transition: border-color 0.2s;
       }
 
-      .contact-block a:hover {
-        border-color: var(--color-terracotta);
-      }
-
-      .contact-item {
-        margin-bottom: 2rem;
-      }
-
-      .contact-item-label {
-        font-family: var(--font-body);
-        font-size: 0.65rem;
-        font-weight: 700;
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-        color: var(--color-terracotta);
-        margin-bottom: 0.4rem;
-      }
-
-      /* Map placeholder */
-      .map-placeholder {
-        width: 100%;
-        height: 260px;
-        background: #ddd6c8;
-        border-radius: var(--radius-sm);
-        margin-top: 2rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .map-placeholder-label {
-        font-family: var(--font-body);
-        font-size: 0.75rem;
-        font-weight: 400;
-        letter-spacing: 0.1em;
-        color: var(--color-text-muted);
+      .contatti-value a:hover {
+        border-color: var(--terra);
       }
 
       /* CSS Map */
       .css-map {
-        position: relative;
         width: 100%;
-        height: 380px;
-        border: 1.5px solid var(--color-border);
-        border-radius: var(--radius-sm);
-        background: var(--color-cream);
+        aspect-ratio: 1;
+        max-width: 420px;
+        position: relative;
+        border: 1.5px solid var(--terra);
+        background: var(--card);
         overflow: hidden;
       }
 
-      /* Streets */
-      .css-map-street {
+      .map-street {
         position: absolute;
-        background: var(--color-border);
+        background: var(--border);
       }
 
-      /* H streets */
-      .street-h1 {
-        top: 35%;
-        left: 0;
-        right: 0;
-        height: 1.5px;
-      }
-      .street-h2 {
-        top: 55%;
-        left: 0;
-        right: 0;
-        height: 1.5px;
-      }
-      .street-h3 {
-        top: 72%;
-        left: 10%;
-        right: 10%;
-        height: 1.5px;
-      }
-      .street-h4 {
-        top: 20%;
-        left: 25%;
-        right: 5%;
+      .map-street.h {
         height: 1px;
-        opacity: 0.5;
+        left: 0;
+        right: 0;
       }
-
-      /* V streets */
-      .street-v1 {
-        left: 30%;
+      .map-street.v {
+        width: 1px;
         top: 0;
         bottom: 0;
-        width: 1.5px;
-      }
-      .street-v2 {
-        left: 58%;
-        top: 15%;
-        bottom: 0;
-        width: 1.5px;
-      }
-      .street-v3 {
-        left: 78%;
-        top: 0;
-        bottom: 50%;
-        width: 1px;
-        opacity: 0.5;
-      }
-      .street-v4 {
-        left: 14%;
-        top: 30%;
-        bottom: 10%;
-        width: 1px;
-        opacity: 0.5;
       }
 
-      /* Diagonal street */
-      .street-diag {
+      .map-dot {
         position: absolute;
-        top: 18%;
-        left: 28%;
-        width: 160px;
-        height: 1.5px;
-        background: var(--color-border);
-        transform: rotate(-22deg);
-        transform-origin: left center;
-      }
-
-      /* Location dot */
-      .css-map-dot {
-        position: absolute;
-        top: calc(35% - 8px);
-        left: calc(30% - 8px);
-        width: 16px;
-        height: 16px;
-      }
-
-      .css-map-dot-inner {
-        width: 10px;
-        height: 10px;
-        background: var(--color-terracotta);
+        width: 14px;
+        height: 14px;
+        background: var(--terra);
         border-radius: 50%;
-        position: absolute;
-        top: 50%;
-        left: 50%;
         transform: translate(-50%, -50%);
+        top: 52%;
+        left: 46%;
       }
 
-      .css-map-dot-ring {
+      .map-dot::after {
+        content: "";
         position: absolute;
-        inset: 0;
+        inset: -4px;
         border-radius: 50%;
-        border: 1.5px solid var(--color-terracotta);
+        border: 1px solid var(--terra);
         opacity: 0.4;
-        animation: mapPulse 2.5s ease-out infinite;
       }
 
-      @keyframes mapPulse {
-        0% {
-          transform: scale(1);
-          opacity: 0.5;
-        }
-        100% {
-          transform: scale(2.5);
-          opacity: 0;
-        }
-      }
-
-      .css-map-label {
+      .map-label {
         position: absolute;
-        top: calc(35% - 28px);
-        left: calc(30% + 12px);
-        font-family: var(--font-display);
-        font-size: 0.82rem;
+        top: 57%;
+        left: 50%;
+        transform: translateX(-50%);
+        font-family: "Playfair Display", serif;
         font-style: italic;
-        color: var(--color-near-black);
+        font-size: 12px;
+        color: var(--terra-light);
         white-space: nowrap;
+        letter-spacing: 0.06em;
       }
 
-      .css-map-subtitle {
+      .map-street-label {
         position: absolute;
-        top: calc(35% - 10px);
-        left: calc(30% + 12px);
-        font-family: var(--font-body);
-        font-size: 0.62rem;
-        letter-spacing: 0.08em;
-        color: var(--color-text-muted);
-        white-space: nowrap;
-      }
-
-      /* Neighbourhood labels */
-      .css-map-area {
-        position: absolute;
-        font-family: var(--font-body);
-        font-size: 0.6rem;
+        font-family: "Source Serif 4", serif;
+        font-size: 10px;
         letter-spacing: 0.12em;
         text-transform: uppercase;
-        color: rgba(107, 85, 64, 0.4);
+        color: var(--muted);
+        opacity: 0.6;
       }
 
-      .area-trastevere {
-        top: 50%;
-        left: 10%;
-      }
-      .area-gianicolo {
-        top: 12%;
-        left: 8%;
-      }
-      .area-campo {
-        top: 15%;
-        left: 62%;
-      }
-
-      /* ============================================================
-       RESERVATION FORM
-    ============================================================ */
-      #prenotazione {
-        background: var(--color-cream);
+      /* ─── PRENOTA ─── */
+      #prenota {
+        background: var(--surface);
+        padding: 120px 0;
       }
 
       .prenota-inner {
         max-width: 640px;
         margin: 0 auto;
-        padding: var(--section-pad);
-        text-align: center;
+        padding: 0 24px;
       }
 
-      .prenota-inner .section-heading {
-        margin-bottom: 0.6rem;
+      .prenota-inner .section-header {
+        padding: 0;
+        margin-bottom: 56px;
       }
 
-      .prenota-sub {
-        font-family: var(--font-display);
-        font-size: 1.05rem;
-        font-style: italic;
-        color: var(--color-text-muted);
-        margin-bottom: 3rem;
-      }
-
-      .form-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1.4rem;
-        text-align: left;
+      .form-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        padding: 52px 48px;
       }
 
       .form-group {
-        display: flex;
-        flex-direction: column;
-        gap: 0.45rem;
-      }
-
-      .form-group.full {
-        grid-column: 1 / -1;
+        margin-bottom: 28px;
       }
 
       .form-label {
-        font-family: var(--font-body);
-        font-size: 0.68rem;
-        font-weight: 700;
-        letter-spacing: 0.2em;
+        display: block;
+        font-family: "Source Serif 4", serif;
+        font-size: 11px;
+        letter-spacing: 0.28em;
         text-transform: uppercase;
-        color: var(--color-text-muted);
+        color: var(--terra);
+        margin-bottom: 10px;
       }
 
-      .form-input,
-      .form-select,
-      .form-textarea {
-        font-family: var(--font-body);
-        font-size: 0.96rem;
-        color: var(--color-near-black);
-        background: transparent;
-        border: none;
-        border-bottom: 1.5px solid var(--color-border);
-        padding: 0.55rem 0;
-        outline: none;
+      .form-control {
         width: 100%;
-        border-radius: 0;
-        transition: border-color 0.25s ease;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-family: "Source Serif 4", serif;
+        font-size: 15px;
+        padding: 13px 16px;
+        outline: none;
+        transition: border-color 0.2s;
         appearance: none;
         -webkit-appearance: none;
       }
 
-      .form-input:focus,
-      .form-select:focus,
-      .form-textarea:focus {
-        border-bottom-color: var(--color-terracotta);
+      .form-control:focus {
+        border-color: var(--terra);
       }
 
-      .form-textarea {
+      .form-control::placeholder {
+        color: var(--muted);
+        opacity: 0.5;
+      }
+
+      select.form-control {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239a8f80' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 16px center;
+        padding-right: 40px;
+        cursor: pointer;
+      }
+
+      textarea.form-control {
         resize: vertical;
         min-height: 100px;
       }
 
-      .form-submit-wrap {
-        grid-column: 1 / -1;
-        display: flex;
-        justify-content: center;
-        margin-top: 1rem;
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
       }
 
-      /* ============================================================
-       FOOTER
-    ============================================================ */
+      .btn-submit {
+        width: 100%;
+        padding: 16px;
+        background: var(--terra);
+        color: var(--text);
+        border: none;
+        font-family: "Source Serif 4", serif;
+        font-size: 13px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background 0.25s;
+        margin-top: 8px;
+      }
+
+      .btn-submit:hover {
+        background: var(--terra-light);
+      }
+
+      .prenota-note {
+        text-align: center;
+        margin-top: 28px;
+        font-family: "Source Serif 4", serif;
+        font-style: italic;
+        font-size: 15px;
+        color: var(--muted);
+      }
+
+      /* ─── FOOTER ─── */
       footer {
-        background: var(--color-near-black);
-        padding: 4.5rem 2rem;
+        background: var(--bg);
+        border-top: 1px solid var(--border);
+        padding: 72px 24px;
         text-align: center;
       }
 
-      .footer-brand {
-        font-family: var(--font-display);
-        font-size: 1.9rem;
-        font-weight: 400;
-        letter-spacing: 0.1em;
-        color: var(--color-cream);
-        margin-bottom: 1.2rem;
+      .footer-name {
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        font-size: 28px;
+        letter-spacing: 0.12em;
+        color: var(--text);
+        margin-bottom: 20px;
       }
 
-      .footer-ornament {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 1rem;
-        margin: 0 auto 1.5rem;
-        width: fit-content;
-      }
-
-      .footer-ornament-line {
-        width: 36px;
-        height: 1px;
-        background: rgba(193, 105, 79, 0.4);
-      }
-
-      .footer-ornament-diamond {
-        width: 4px;
-        height: 4px;
-        background: var(--color-terracotta);
-        transform: rotate(45deg);
-        opacity: 0.7;
-      }
-
-      .footer-info {
-        font-family: var(--font-body);
-        font-size: 0.84rem;
-        color: rgba(245, 240, 232, 0.45);
+      .footer-details {
+        font-family: "Source Serif 4", serif;
+        font-size: 14px;
         line-height: 1.9;
-      }
-
-      .footer-info a {
-        color: rgba(193, 105, 79, 0.7);
-        border-bottom: 1px solid transparent;
-        transition: all 0.2s;
-      }
-
-      .footer-info a:hover {
-        color: var(--color-terracotta);
-        border-bottom-color: var(--color-terracotta);
+        color: var(--muted);
+        margin-bottom: 16px;
       }
 
       .footer-tagline {
-        font-family: var(--font-display);
-        font-size: 0.95rem;
+        font-family: "Playfair Display", serif;
         font-style: italic;
-        color: rgba(245, 240, 232, 0.3);
-        margin-top: 1.2rem;
-        letter-spacing: 0.05em;
+        font-size: 14px;
+        color: var(--terra);
+        margin-bottom: 32px;
+        letter-spacing: 0.06em;
+      }
+
+      .footer-rule {
+        width: 40px;
+        height: 1px;
+        background: var(--rule);
+        margin: 32px auto;
       }
 
       .footer-credit {
-        margin-top: 2.5rem;
-        padding-top: 1.5rem;
-        border-top: 1px solid rgba(245, 240, 232, 0.06);
-        font-size: 0.72rem;
-        letter-spacing: 0.1em;
-        color: rgba(245, 240, 232, 0.2);
+        font-family: "Source Serif 4", serif;
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        color: var(--muted);
+        opacity: 0.5;
       }
 
       .footer-credit a {
-        color: rgba(245, 240, 232, 0.35);
+        color: var(--muted);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        transition:
+          border-color 0.2s,
+          opacity 0.2s;
       }
 
-      /* ============================================================
-       ANIMATION INIT STATES
-    ============================================================ */
-      .anim-fade-up {
-        opacity: 0;
-        transform: translateY(24px);
+      .footer-credit a:hover {
+        border-color: var(--muted);
+        opacity: 0.8;
       }
 
-      .anim-slide-left {
-        opacity: 0;
-        transform: translateX(-40px);
-      }
-
-      .anim-slide-right {
-        opacity: 0;
-        transform: translateX(40px);
-      }
-
-      /* ============================================================
-       RESPONSIVE
-    ============================================================ */
+      /* ─── RESPONSIVE ─── */
       @media (max-width: 900px) {
-        :root {
-          --section-pad: 5rem 1.8rem;
-        }
-
-        .storia-grid {
-          grid-template-columns: 1fr;
-          gap: 3rem;
-        }
-
-        .storia-left {
-          position: static;
-        }
-
-        .piatti-grid {
+        .dishes-grid {
           grid-template-columns: repeat(2, 1fr);
         }
 
-        .testimonials-grid {
+        .reviews-grid {
           grid-template-columns: 1fr;
-          gap: 1.6rem;
         }
 
-        .vieni-grid {
+        .storia-inner {
           grid-template-columns: 1fr;
-          gap: 3.5rem;
+          gap: 48px;
+        }
+
+        .contatti-inner {
+          grid-template-columns: 1fr;
+          gap: 56px;
         }
       }
 
       @media (max-width: 680px) {
-        :root {
-          --section-pad: 4rem 1.4rem;
+        nav {
+          padding: 18px 24px;
         }
 
-        .nav-links {
+        .nav-left,
+        .nav-right {
           display: none;
         }
-        .nav-hamburger {
+
+        .nav-center {
+          position: static;
+          transform: none;
+          flex: 1;
+          text-align: center;
+        }
+
+        .hamburger {
           display: flex;
         }
-        .nav-mobile-overlay {
-          display: flex;
-        }
 
-        .piatti-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .form-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .form-group.full {
-          grid-column: 1;
+        .hero-title {
+          font-size: 38px;
+          letter-spacing: 0.12em;
         }
 
         .hero-ctas {
           flex-direction: column;
           align-items: center;
+          width: 100%;
+          max-width: 280px;
+        }
+
+        .btn-primary,
+        .btn-outline {
+          width: 100%;
+          text-align: center;
+        }
+
+        .dishes-grid {
+          grid-template-columns: 1fr;
+          padding: 0 24px;
+        }
+
+        .storia-inner {
+          padding: 0 24px;
+        }
+
+        .reviews-grid {
+          padding: 0 24px;
+        }
+
+        .contatti-inner {
+          padding: 0 24px;
+        }
+
+        .form-card {
+          padding: 36px 28px;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
         }
 
         .css-map {
-          height: 280px;
+          max-width: 100%;
         }
+      }
+
+      /* GSAP initial states */
+      .gsap-fade-up {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      .gsap-slide-left {
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+
+      .gsap-slide-right {
+        opacity: 0;
+        transform: translateX(40px);
+      }
+
+      .gsap-stagger-item {
+        opacity: 0;
+        transform: translateY(30px);
       }
     </style>
   </head>
-
   <body>
-    <!-- ============================================================
-       NAV
-  ============================================================ -->
-    <nav
-      class="nav"
-      id="mainNav"
-      role="navigation"
-      aria-label="Main navigation"
-    >
-      <ul class="nav-links" role="list">
-        <li><a href="#la-storia">La Storia</a></li>
-        <li><a href="#i-piatti">Il Menu</a></li>
-      </ul>
-
-      <a href="#" class="nav-brand" aria-label="Osteria Valdrano — Home"
-        >Osteria Valdrano</a
-      >
-
-      <ul class="nav-links" role="list">
-        <li><a href="#prenotazione">Prenota</a></li>
-        <li><a href="#vieni">Contatti</a></li>
-      </ul>
-
-      <button
-        class="nav-hamburger"
-        id="hamburger"
-        aria-label="Apri menu"
-        aria-expanded="false"
-      >
+    <!-- ─── NAV ─── -->
+    <nav id="main-nav">
+      <div class="nav-left">
+        <a href="#storia">La Storia</a>
+        <a href="#menu">Il Menu</a>
+      </div>
+      <a href="#" class="nav-center">Osteria Valdrano</a>
+      <div class="nav-right">
+        <a href="#prenota">Prenota</a>
+        <a href="#contatti">Contatti</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
         <span></span>
         <span></span>
         <span></span>
       </button>
     </nav>
 
-    <!-- Mobile overlay menu -->
-    <div
-      class="nav-mobile-overlay"
-      id="mobileOverlay"
-      role="dialog"
-      aria-label="Menu mobile"
-    >
-      <a href="#la-storia" class="mobile-link">La Storia</a>
-      <a href="#i-piatti" class="mobile-link">Il Menu</a>
-      <a href="#prenotazione" class="mobile-link">Prenota</a>
-      <a href="#vieni" class="mobile-link">Contatti</a>
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#storia" class="mobile-link">La Storia</a>
+      <a href="#menu" class="mobile-link">Il Menu</a>
+      <a href="#prenota" class="mobile-link">Prenota</a>
+      <a href="#contatti" class="mobile-link">Contatti</a>
     </div>
 
-    <!-- ============================================================
-       HERO
-  ============================================================ -->
-    <section class="hero" id="hero" aria-label="Hero section">
-      <div class="hero-pulse" aria-hidden="true"></div>
-
+    <!-- ─── HERO ─── -->
+    <section class="hero" id="hero">
+      <div class="hero-glow"></div>
       <div class="hero-content">
-        <div class="hero-ornament" id="heroOrnament" aria-hidden="true">
-          <div class="hero-ornament-line"></div>
-          <div class="hero-ornament-diamond"></div>
-          <div class="hero-ornament-line"></div>
-        </div>
-
-        <h1 class="hero-title" id="heroTitle">Osteria Valdrano</h1>
-
-        <p class="hero-founded" id="heroFounded">Dal&nbsp;1962</p>
-
-        <p class="hero-tagline" id="heroTagline">Cucina Romana Autentica</p>
-
-        <div class="hero-ctas" id="heroCtas">
-          <a href="#prenotazione" class="btn btn-terracotta"
-            >Prenota un Tavolo</a
-          >
-          <a href="#i-piatti" class="btn btn-outline-cream">Il Nostro Menu</a>
-        </div>
-      </div>
-
-      <div class="hero-scroll" aria-hidden="true">
-        <div class="hero-scroll-line"></div>
-        <span>Scorri</span>
-      </div>
-    </section>
-
-    <!-- ============================================================
-       LA NOSTRA STORIA
-  ============================================================ -->
-    <section id="la-storia" aria-labelledby="storia-heading">
-      <div class="section-inner">
-        <div class="storia-grid">
-          <!-- Left column -->
-          <div class="storia-left" id="storiaLeft">
-            <p class="section-label">Dal 1962</p>
-            <blockquote class="storia-pull-quote">
-              "Ogni piatto racconta una storia."
-            </blockquote>
-            <p class="storia-pull-translation">Every dish tells a story.</p>
-            <div class="storia-rule"></div>
-            <p class="storia-founded-note">
-              Via della Paglia 14<br />
-              Trastevere, Roma
-            </p>
-          </div>
-
-          <!-- Right column -->
-          <div class="storia-right" id="storiaRight">
-            <p class="section-label">La Nostra Storia</p>
-            <h2 class="section-heading" id="storia-heading">
-              Una famiglia,<br /><em>una cucina.</em>
-            </h2>
-            <div class="section-divider"></div>
-
-            <p>
-              Luigi Valdrano opened the osteria in 1962 with twelve tables and
-              his wife Carmela's recipes. The neighbourhood was poor, the
-              ingredients were simple, and the food was extraordinary.
-            </p>
-
-            <p>
-              Today Marco Valdrano, Luigi's grandson, runs the kitchen. He
-              trained under three Michelin-starred chefs and then came home. He
-              says the best thing he ever learned was that his grandmother's
-              cacio e pepe cannot be improved. She used Pecorino Romano from a
-              single producer in the Castelli Romani, black pepper from Sarawak,
-              and pasta made fresh each morning. He still does.
-            </p>
-
-            <p>
-              The regulars have been coming for forty years. Some of them have
-              brought their children, who have brought their children.
-              Trastevere changes. The Osteria Valdrano does not.
-            </p>
-          </div>
+        <div class="hero-rule"></div>
+        <h1 class="hero-title gsap-fade-up">OSTERIA VALDRANO</h1>
+        <div class="hero-rule-bottom gsap-fade-up"></div>
+        <p class="hero-year gsap-fade-up">Dal 1962</p>
+        <p class="hero-tagline gsap-fade-up">Cucina Romana Autentica</p>
+        <div class="hero-ctas gsap-fade-up">
+          <a href="#prenota" class="btn-primary">Prenota un Tavolo</a>
+          <a href="#menu" class="btn-outline">Il Nostro Menu</a>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================
-       I NOSTRI PIATTI
-  ============================================================ -->
-    <section id="i-piatti" aria-labelledby="piatti-heading">
-      <div class="section-inner">
-        <div class="piatti-header">
-          <p class="section-label" style="justify-content: center">
-            I Nostri Piatti
+    <!-- ─── LA NOSTRA STORIA ─── -->
+    <section id="storia">
+      <div class="storia-bg"></div>
+      <div class="storia-overlay"></div>
+      <div class="storia-inner">
+        <div class="storia-left gsap-slide-left">
+          <p class="storia-pull">
+            &ldquo;Ogni piatto racconta una storia.<br />
+            Ogni storia merita di essere raccontata.&rdquo;
           </p>
-          <h2 class="section-heading" id="piatti-heading">La Tavola</h2>
-          <div class="section-divider" style="margin: 1.5rem auto"></div>
-          <p
-            style="
-              font-family: var(--font-display);
-              font-style: italic;
-              font-size: 1.05rem;
-              color: var(--color-text-muted);
-              max-width: 480px;
-              margin: 0 auto;
-            "
-          >
-            Cucina di mercato, tradizione romana — stagionale, onesta,
-            immutabile.
+          <div class="storia-left-rule"></div>
+        </div>
+        <div class="storia-right gsap-slide-right">
+          <p>
+            Luigi Valdrano opened these doors in 1962 with twelve tables, his
+            wife Carmela at the stove, and recipes that had lived in the family
+            for four generations. Trastevere then was a neighbourhood of
+            washerwomen and artisans, not tourists. The food was honest because
+            it had to be.
+          </p>
+          <p>
+            Marco Valdrano, Luigi&rsquo;s grandson, trained under three
+            Michelin-starred chefs before coming home. He says the most
+            important thing he learned in those kitchens was that his
+            grandmother&rsquo;s cacio e pepe cannot be improved. She used
+            Pecorino Romano from a single shepherd in the Castelli Romani,
+            Sarawak black pepper, and pasta rolled by hand each morning. He
+            still does exactly this.
+          </p>
+          <p>
+            The regulars have been coming for forty years. Many have brought
+            their children, who have brought their children. Trastevere has
+            changed beyond recognition. The Osteria Valdrano has not.
           </p>
         </div>
+      </div>
+    </section>
 
-        <div class="piatti-grid" id="piattiGrid">
-          <!-- Card 1 -->
-          <article class="piatto-card anim-fade-up">
-            <h3 class="piatto-name">Cacio e Pepe Valdrano</h3>
-            <p class="piatto-desc">
-              The dish that started everything. Unchanged since 1962.
-            </p>
-            <span class="piatto-price">€14</span>
-          </article>
-
-          <!-- Card 2 -->
-          <article class="piatto-card anim-fade-up">
-            <h3 class="piatto-name">Coda alla Vaccinara</h3>
-            <p class="piatto-desc">
-              Oxtail braised with celery and dark chocolate. Roman Sunday in a
-              bowl.
-            </p>
-            <span class="piatto-price">€18</span>
-          </article>
-
-          <!-- Card 3 -->
-          <article class="piatto-card anim-fade-up">
-            <h3 class="piatto-name">Supplì al Telefono</h3>
-            <p class="piatto-desc">
-              Fried risotto balls, mozzarella pulling like telephone wire. The
-              city's best.
-            </p>
-            <span class="piatto-price">€7</span>
-          </article>
-
-          <!-- Card 4 -->
-          <article class="piatto-card anim-fade-up">
-            <h3 class="piatto-name">Abbacchio alla Romana</h3>
-            <p class="piatto-desc">
-              Milk-fed lamb, anchovy, rosemary. A Roman spring on the plate.
-            </p>
-            <span class="piatto-price">€22</span>
-          </article>
-
-          <!-- Card 5 -->
-          <article class="piatto-card anim-fade-up">
-            <h3 class="piatto-name">Vignarola</h3>
-            <p class="piatto-desc">
-              Artichokes, broad beans, peas, guanciale. What the market looked
-              like in April.
-            </p>
-            <span class="piatto-price">€13</span>
-          </article>
-
-          <!-- Card 6 -->
-          <article class="piatto-card anim-fade-up">
-            <h3 class="piatto-name">Tiramisù della Nonna</h3>
-            <p class="piatto-desc">
-              Carmela's recipe. We have never changed it. We never will.
-            </p>
-            <span class="piatto-price">€8</span>
-          </article>
+    <!-- ─── I NOSTRI PIATTI ─── -->
+    <section id="menu">
+      <div class="section-header">
+        <h2 class="section-title">I Nostri Piatti</h2>
+        <p class="section-subtitle">
+          <em>Cucina povera, eseguita con ossessione.</em>
+        </p>
+      </div>
+      <div class="dishes-grid">
+        <div class="dish-card gsap-stagger-item">
+          <h3 class="dish-name">Cacio e Pepe Valdrano</h3>
+          <p class="dish-desc">
+            The dish that started everything. Pecorino Romano, black pepper from
+            Sarawak, pasta rolled this morning. Unchanged since 1962.
+          </p>
+          <span class="dish-price">&euro;14</span>
+        </div>
+        <div class="dish-card gsap-stagger-item">
+          <h3 class="dish-name">Coda alla Vaccinara</h3>
+          <p class="dish-desc">
+            Oxtail braised for six hours with celery, cloves, and a whisper of
+            dark chocolate. A Roman Sunday made edible.
+          </p>
+          <span class="dish-price">&euro;18</span>
+        </div>
+        <div class="dish-card gsap-stagger-item">
+          <h3 class="dish-name">Suppl&igrave; al Telefono</h3>
+          <p class="dish-desc">
+            Fried risotto around molten mozzarella that pulls like telephone
+            wire when you break it open. The city&rsquo;s best.
+          </p>
+          <span class="dish-price">&euro;7</span>
+        </div>
+        <div class="dish-card gsap-stagger-item">
+          <h3 class="dish-name">Abbacchio alla Romana</h3>
+          <p class="dish-desc">
+            Milk-fed lamb, anchovy, rosemary, white wine. What a Roman hillside
+            smells like in April.
+          </p>
+          <span class="dish-price">&euro;22</span>
+        </div>
+        <div class="dish-card gsap-stagger-item">
+          <h3 class="dish-name">Vignarola</h3>
+          <p class="dish-desc">
+            Artichokes, broad beans, peas, guanciale. A portrait of the Campo
+            de&rsquo; Fiori on a spring morning.
+          </p>
+          <span class="dish-price">&euro;13</span>
+        </div>
+        <div class="dish-card gsap-stagger-item">
+          <h3 class="dish-name">Tiramiù della Nonna</h3>
+          <p class="dish-desc">
+            Carmela&rsquo;s recipe. Three ingredients added, none removed, in
+            sixty years. We are not tempted to improve it.
+          </p>
+          <span class="dish-price">&euro;8</span>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================
-       IL SALONE PRIVATO
-  ============================================================ -->
-    <section id="salone-privato" aria-labelledby="salone-heading">
+    <!-- ─── CANDLELIT PHOTO SECTION ─── -->
+    <section id="photo-break">
+      <div class="photo-break-bg"></div>
+      <div class="photo-break-overlay"></div>
+      <div class="photo-break-content">
+        <p class="photo-break-quote">
+          <em>&ldquo;A tavola non si invecchia.&rdquo;</em>
+        </p>
+        <p class="photo-break-attr">Proverbio Romano</p>
+      </div>
+    </section>
+
+    <!-- ─── IL SALONE PRIVATO ─── -->
+    <section id="salone">
       <div class="salone-inner">
+        <div class="salone-rules">
+          <span></span>
+          <h2>Il Salone Privato</h2>
+          <span></span>
+        </div>
+        <p class="salone-body">
+          The private room seats 22. Original stone walls, candlelight, a menu
+          written around your evening. For celebrations, anniversaries,
+          corporate dinners that deserve a room of their own. Speak to us about
+          your occasion and we will make it worthy of the memory.
+        </p>
+        <a href="mailto:salone@osterivaldrano.it" class="btn-outline-terra"
+          >Richiedi il Salone</a
+        >
         <p
-          class="section-label"
           style="
-            justify-content: center;
-            color: rgba(245, 240, 232, 0.55);
-            font-size: 0.68rem;
+            margin-top: 24px;
+            font-family: &quot;Source Serif 4&quot;, serif;
+            font-size: 14px;
+            color: var(--muted);
+            letter-spacing: 0.06em;
           "
         >
-          Ospitalità Privata
+          salone@osterivaldrano.it
         </p>
-
-        <div class="salone-ornament" aria-hidden="true">
-          <div class="salone-ornament-line"></div>
-          <div class="salone-ornament-diamond"></div>
-          <div class="salone-ornament-line"></div>
-        </div>
-
-        <h2 class="salone-heading" id="salone-heading">Il Salone Privato</h2>
-
-        <p class="salone-sub">
-          For celebrations, anniversaries, and occasions<br />that deserve a
-          room of their own.
-        </p>
-
-        <p class="salone-body">
-          The private dining room seats up to 22 guests. Original stone walls,
-          candlelight, a menu built around your evening.<br /><br />
-          For enquiries:
-          <a href="mailto:tavolo@osterivaldrano.it">tavolo@osterivaldrano.it</a>
-        </p>
-
-        <a href="mailto:tavolo@osterivaldrano.it" class="btn btn-outline-cream">
-          Enquire About Private Dining
-        </a>
       </div>
     </section>
 
-    <!-- ============================================================
-       TESTIMONIALS
-  ============================================================ -->
-    <section id="testimonials" aria-labelledby="ospiti-heading">
-      <div class="section-inner">
-        <div class="testimonials-header">
-          <p class="section-label" style="justify-content: center">Ospiti</p>
-          <h2 class="section-heading" id="ospiti-heading">Voci dalla Sala</h2>
-          <div class="section-divider" style="margin: 1.5rem auto"></div>
+    <!-- ─── OSPITI ─── -->
+    <section id="ospiti">
+      <div class="section-header">
+        <h2 class="section-title">Ospiti</h2>
+        <p class="ospiti-subtitle"><em>Dicono di Noi</em></p>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card gsap-stagger-item">
+          <span class="review-mark">&ldquo;</span>
+          <p class="review-quote">
+            I have eaten in this room every birthday for thirty-one years. The
+            coda alla vaccinara tastes exactly as it did the first time. That is
+            not easy. That is devotion.
+          </p>
+          <p class="review-attr">Paola Marchetti, Roma &mdash; Febbraio 2025</p>
         </div>
-
-        <div class="testimonials-grid">
-          <article class="testimonial-card anim-fade-up">
-            <div class="testimonial-quote-mark" aria-hidden="true">&ldquo;</div>
-            <blockquote class="testimonial-text">
-              I have eaten in this room every birthday for thirty-one years. The
-              coda alla vaccinara tastes exactly the same as the first time.
-              That is not easy. That is devotion.
-            </blockquote>
-            <footer class="testimonial-author">
-              Paola Marchetti, Roma
-              <span class="testimonial-date">Febbraio 2025</span>
-            </footer>
-          </article>
-
-          <article class="testimonial-card anim-fade-up">
-            <div class="testimonial-quote-mark" aria-hidden="true">&ldquo;</div>
-            <blockquote class="testimonial-text">
-              We stumbled in from the street on a Tuesday night. We stayed for
-              three hours. We came back the next night and the night after. That
-              was eight years ago.
-            </blockquote>
-            <footer class="testimonial-author">
-              Tom Hendley, London
-              <span class="testimonial-date">Ottobre 2024</span>
-            </footer>
-          </article>
-
-          <article class="testimonial-card anim-fade-up">
-            <div class="testimonial-quote-mark" aria-hidden="true">&ldquo;</div>
-            <blockquote class="testimonial-text">
-              Marco came out to our table and talked about the lamb for twenty
-              minutes. That's how you know you're somewhere real.
-            </blockquote>
-            <footer class="testimonial-author">
-              Christine Walsh, New York
-              <span class="testimonial-date">Aprile 2025</span>
-            </footer>
-          </article>
+        <div class="review-card gsap-stagger-item">
+          <span class="review-mark">&ldquo;</span>
+          <p class="review-quote">
+            We stumbled in off the street on a Tuesday. We stayed three hours.
+            We came back the following night, and the night after. That was
+            eight years ago.
+          </p>
+          <p class="review-attr">Tom Hendley, London &mdash; Ottobre 2024</p>
+        </div>
+        <div class="review-card gsap-stagger-item">
+          <span class="review-mark">&ldquo;</span>
+          <p class="review-quote">
+            Marco came to our table and spoke about the lamb for twenty minutes.
+            That is how you know you are somewhere real.
+          </p>
+          <p class="review-attr">
+            Christine Walsh, New York &mdash; Aprile 2025
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================
-       VIENI A TROVARCI
-  ============================================================ -->
-    <section id="vieni" aria-labelledby="vieni-heading">
-      <div class="section-inner">
-        <div class="vieni-grid">
-          <!-- Left: contact details -->
-          <div id="vieniLeft">
-            <p class="section-label">Dove Siamo</p>
-            <h2 class="section-heading" id="vieni-heading">
-              Vieni a<br /><em>Trovarci.</em>
-            </h2>
-            <div class="section-divider"></div>
+    <!-- ─── VIENI A TROVARCI ─── -->
+    <section id="contatti">
+      <div class="contatti-inner">
+        <div>
+          <h2 class="contatti-heading">Vieni a Trovarci</h2>
+          <p class="contatti-label">Indirizzo</p>
+          <p class="contatti-value">
+            Via della Paglia 14<br />Trastevere, 00153 Roma, Italia
+          </p>
 
-            <div class="contact-item">
-              <p class="contact-item-label">Indirizzo</p>
-              <address>
-                Via della Paglia 14<br />
-                Trastevere, Roma, Italia
-              </address>
-            </div>
+          <p class="contatti-label">Orari</p>
+          <p class="contatti-value">
+            Martedì &ndash; Domenica<br />
+            12:00&ndash;15:00 &nbsp;&middot;&nbsp; 19:00&ndash;23:00<br />
+            <span style="color: var(--muted); font-style: italic"
+              >Lunedì Chiuso</span
+            >
+          </p>
 
-            <div class="contact-item">
-              <p class="contact-item-label">Orari</p>
-              <p>
-                <strong>Martedì–Domenica</strong> &nbsp;12:00–15:00 ·
-                19:00–23:00
-              </p>
-              <p><strong>Lunedì</strong> &nbsp;Chiuso</p>
-            </div>
+          <p class="contatti-label">Telefono</p>
+          <p class="contatti-value">
+            <a href="tel:+390658141392">+39 06 581 4392</a>
+          </p>
 
-            <div class="contact-item">
-              <p class="contact-item-label">Telefono</p>
-              <p><a href="tel:+390658144392">+39 06 581 4392</a></p>
-            </div>
-
-            <div class="contact-item">
-              <p class="contact-item-label">Email</p>
-              <p>
-                <a href="mailto:tavolo@osterivaldrano.it"
-                  >tavolo@osterivaldrano.it</a
-                >
-              </p>
-            </div>
-
-            <!-- Map placeholder -->
+          <p class="contatti-label">Prenotazioni</p>
+          <p class="contatti-value">
+            <a href="mailto:info@osterivaldrano.it">info@osterivaldrano.it</a>
+          </p>
+        </div>
+        <div>
+          <div class="css-map">
+            <!-- Horizontal streets -->
+            <div class="map-street h" style="top: 25%"></div>
+            <div class="map-street h" style="top: 40%"></div>
             <div
-              class="map-placeholder"
-              role="img"
-              aria-label="Via della Paglia 14, Trastevere — mappa non disponibile"
-            >
-              <p class="map-placeholder-label">
-                Via della Paglia 14, Trastevere
-              </p>
-            </div>
-          </div>
-
-          <!-- Right: CSS map -->
-          <div id="vieniRight">
-            <p class="section-label" style="opacity: 0; margin-bottom: 0.5rem">
-              &nbsp;
-            </p>
+              class="map-street h"
+              style="top: 52%; background: rgba(232, 220, 200, 0.15)"
+            ></div>
+            <div class="map-street h" style="top: 68%"></div>
+            <div class="map-street h" style="top: 80%"></div>
+            <!-- Vertical streets -->
+            <div class="map-street v" style="left: 20%"></div>
+            <div class="map-street v" style="left: 35%"></div>
             <div
-              class="css-map"
-              role="img"
-              aria-label="Illustrazione CSS del quartiere Trastevere con la posizione dell'osteria"
-            >
-              <!-- Streets horizontal -->
-              <div class="css-map-street street-h1"></div>
-              <div class="css-map-street street-h2"></div>
-              <div class="css-map-street street-h3"></div>
-              <div class="css-map-street street-h4"></div>
-              <!-- Streets vertical -->
-              <div class="css-map-street street-v1"></div>
-              <div class="css-map-street street-v2"></div>
-              <div class="css-map-street street-v3"></div>
-              <div class="css-map-street street-v4"></div>
-              <!-- Diagonal -->
-              <div class="street-diag"></div>
-
-              <!-- Location dot -->
-              <div class="css-map-dot" aria-hidden="true">
-                <div class="css-map-dot-ring"></div>
-                <div class="css-map-dot-inner"></div>
-              </div>
-              <span class="css-map-label">Osteria Valdrano</span>
-              <span class="css-map-subtitle">Via della Paglia 14</span>
-
-              <!-- Area labels -->
-              <span class="css-map-area area-trastevere">Trastevere</span>
-              <span class="css-map-area area-gianicolo">Gianicolo</span>
-              <span class="css-map-area area-campo">Campo de' Fiori</span>
-            </div>
-
-            <p
+              class="map-street v"
+              style="left: 46%; background: rgba(232, 220, 200, 0.15)"
+            ></div>
+            <div class="map-street v" style="left: 65%"></div>
+            <div class="map-street v" style="left: 80%"></div>
+            <!-- Street labels -->
+            <span
+              class="map-street-label"
               style="
-                font-family: var(--font-display);
-                font-style: italic;
-                font-size: 0.9rem;
-                color: var(--color-text-muted);
-                margin-top: 1.5rem;
-                line-height: 1.7;
+                top: 44%;
+                left: 4%;
+                writing-mode: vertical-rl;
+                transform: rotate(180deg);
               "
+              >Via della Paglia</span
             >
-              A cinque minuti a piedi dal Ponte Sisto.<br />
-              Cercate la porta di legno scuro e il profumo di aglio.
-            </p>
-            <p
-              style="
-                font-family: var(--font-body);
-                font-size: 0.78rem;
-                color: rgba(107, 85, 64, 0.5);
-                margin-top: 0.4rem;
-                letter-spacing: 0.06em;
-              "
+            <span class="map-street-label" style="bottom: 44%; left: 48%"
+              >Viale Trastevere</span
             >
-              Five minutes' walk from Ponte Sisto. Look for the dark wooden
-              door.
-            </p>
+            <!-- Location -->
+            <div class="map-dot"></div>
+            <span class="map-label">Osteria Valdrano</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================
-       RESERVATION FORM
-  ============================================================ -->
-    <section id="prenotazione" aria-labelledby="prenota-heading">
+    <!-- ─── PRENOTA UN TAVOLO ─── -->
+    <section id="prenota">
       <div class="prenota-inner">
-        <p class="section-label" style="justify-content: center">Tavoli</p>
-        <h2 class="section-heading" id="prenota-heading">Prenota un Tavolo</h2>
-        <p class="prenota-sub">
-          Siamo a vostra disposizione per una serata indimenticabile.
-        </p>
-
-        <form action="#" method="post" novalidate>
-          <div class="form-grid">
+        <div class="section-header">
+          <h2 class="section-title">Prenota un Tavolo</h2>
+        </div>
+        <div class="form-card">
+          <form id="booking-form" onsubmit="handleSubmit(event)">
             <div class="form-group">
-              <label class="form-label" for="nome">Nome</label>
+              <label class="form-label" for="nome">Nome e Cognome</label>
               <input
-                class="form-input"
                 type="text"
                 id="nome"
                 name="nome"
-                placeholder="Il vostro nome"
-                autocomplete="name"
+                class="form-control"
+                placeholder="Il tuo nome"
+                required
               />
             </div>
-
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="data">Data</label>
+                <input
+                  type="date"
+                  id="data"
+                  name="data"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ora">Ora</label>
+                <select id="ora" name="ora" class="form-control" required>
+                  <option value="" disabled selected>Seleziona</option>
+                  <optgroup label="Pranzo">
+                    <option>12:00</option>
+                    <option>12:30</option>
+                    <option>13:00</option>
+                    <option>13:30</option>
+                    <option>14:00</option>
+                    <option>14:30</option>
+                  </optgroup>
+                  <optgroup label="Cena">
+                    <option>19:00</option>
+                    <option>19:30</option>
+                    <option>20:00</option>
+                    <option>20:30</option>
+                    <option>21:00</option>
+                    <option>21:30</option>
+                    <option>22:00</option>
+                  </optgroup>
+                </select>
+              </div>
+            </div>
             <div class="form-group">
-              <label class="form-label" for="ospiti">Ospiti</label>
-              <select class="form-select" id="ospiti" name="ospiti">
-                <option value="">Seleziona</option>
-                <option value="1">1 ospite</option>
-                <option value="2">2 ospiti</option>
-                <option value="3">3 ospiti</option>
-                <option value="4">4 ospiti</option>
-                <option value="5">5 ospiti</option>
-                <option value="6">6 ospiti</option>
-                <option value="7">7 ospiti</option>
-                <option value="8">8 ospiti</option>
-                <option value="9">9 ospiti</option>
-                <option value="10">10 ospiti</option>
+              <label class="form-label" for="num-ospiti"
+                >Numero di Ospiti</label
+              >
+              <select
+                id="num-ospiti"
+                name="num-ospiti"
+                class="form-control"
+                required
+              >
+                <option value="" disabled selected>Quante persone?</option>
+                <option>1 persona</option>
+                <option>2 persone</option>
+                <option>3 persone</option>
+                <option>4 persone</option>
+                <option>5 persone</option>
+                <option>6 persone</option>
+                <option>7 persone</option>
+                <option>8 persone</option>
+                <option>Pi&ugrave; di 8 &mdash; contattaci</option>
               </select>
             </div>
-
             <div class="form-group">
-              <label class="form-label" for="data">Data</label>
-              <input class="form-input" type="date" id="data" name="data" />
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="ora">Ora</label>
-              <input class="form-input" type="time" id="ora" name="ora" />
-            </div>
-
-            <div class="form-group full">
               <label class="form-label" for="richieste"
                 >Richieste Speciali</label
               >
               <textarea
-                class="form-textarea"
                 id="richieste"
                 name="richieste"
-                placeholder="Allergie, occasioni speciali, preferenze di posto…"
-                rows="4"
+                class="form-control"
+                placeholder="Allergie, occasioni speciali, preferenze di posto&hellip;"
               ></textarea>
             </div>
-
-            <div class="form-submit-wrap">
-              <button type="submit" class="btn btn-terracotta">
-                Conferma Prenotazione
-              </button>
-            </div>
-          </div>
-        </form>
+            <button type="submit" class="btn-submit">
+              Conferma la Prenotazione
+            </button>
+          </form>
+        </div>
+        <p class="prenota-note"><em>Rispondiamo entro 2 ore. Sempre.</em></p>
       </div>
     </section>
 
-    <!-- ============================================================
-       FOOTER
-  ============================================================ -->
-    <footer role="contentinfo">
-      <div class="footer-brand">Osteria Valdrano</div>
-
-      <div class="footer-ornament" aria-hidden="true">
-        <div class="footer-ornament-line"></div>
-        <div class="footer-ornament-diamond"></div>
-        <div class="footer-ornament-line"></div>
-      </div>
-
-      <div class="footer-info">
-        <p>Via della Paglia 14 &nbsp;·&nbsp; Trastevere, Roma, Italia</p>
-        <p>
-          <a href="tel:+390658144392">+39 06 581 4392</a> &nbsp;·&nbsp;
-          <a href="mailto:tavolo@osterivaldrano.it">tavolo@osterivaldrano.it</a>
-        </p>
-        <p style="margin-top: 0.6rem">
-          Martedì–Domenica &nbsp;·&nbsp; 12:00–15:00 &amp; 19:00–23:00
-        </p>
-      </div>
-
-      <p class="footer-tagline">Dal 1962 — Trastevere, Roma</p>
-
+    <!-- ─── FOOTER ─── -->
+    <footer>
+      <p class="footer-name">Osteria Valdrano</p>
+      <p class="footer-details">
+        Via della Paglia 14 &nbsp;&middot;&nbsp; Trastevere, Roma<br />
+        <a
+          href="tel:+390658141392"
+          style="color: var(--muted); text-decoration: none"
+          >+39 06 581 4392</a
+        >
+      </p>
+      <p class="footer-tagline">
+        Dal 1962 &nbsp;&middot;&nbsp; Trastevere, Roma
+      </p>
+      <div class="footer-rule"></div>
       <p class="footer-credit">
         Site by
         <a href="https://rightontech.org" target="_blank" rel="noopener"
@@ -1861,224 +1470,129 @@
       </p>
     </footer>
 
-    <!-- ============================================================
-       JAVASCRIPT
-  ============================================================ -->
     <script>
-      /* --------------------------------------------------------
-       NAV: scroll behaviour
-    -------------------------------------------------------- */
-      const nav = document.getElementById("mainNav");
+      // ─── NAV SCROLL ───
+      const nav = document.getElementById("main-nav");
+      window.addEventListener("scroll", () => {
+        nav.classList.toggle("scrolled", window.scrollY > 60);
+      });
 
-      function handleNavScroll() {
-        if (window.scrollY > 60) {
-          nav.classList.add("scrolled");
-        } else {
-          nav.classList.remove("scrolled");
-        }
-      }
-
-      window.addEventListener("scroll", handleNavScroll, { passive: true });
-      handleNavScroll();
-
-      /* --------------------------------------------------------
-       NAV: hamburger / mobile overlay
-    -------------------------------------------------------- */
+      // ─── HAMBURGER ───
       const hamburger = document.getElementById("hamburger");
-      const mobileOverlay = document.getElementById("mobileOverlay");
-      const mobileLinks = document.querySelectorAll(".mobile-link");
-
-      function openMenu() {
-        hamburger.classList.add("open");
-        mobileOverlay.classList.add("open");
-        hamburger.setAttribute("aria-expanded", "true");
-        document.body.style.overflow = "hidden";
-      }
-
-      function closeMenu() {
-        hamburger.classList.remove("open");
-        mobileOverlay.classList.remove("open");
-        hamburger.setAttribute("aria-expanded", "false");
-        document.body.style.overflow = "";
-      }
+      const mobileMenu = document.getElementById("mobile-menu");
 
       hamburger.addEventListener("click", () => {
-        hamburger.classList.contains("open") ? closeMenu() : openMenu();
+        hamburger.classList.toggle("open");
+        mobileMenu.classList.toggle("open");
+        document.body.style.overflow = mobileMenu.classList.contains("open")
+          ? "hidden"
+          : "";
       });
 
-      mobileLinks.forEach((link) => {
-        link.addEventListener("click", closeMenu);
+      document.querySelectorAll(".mobile-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          hamburger.classList.remove("open");
+          mobileMenu.classList.remove("open");
+          document.body.style.overflow = "";
+        });
       });
 
-      /* --------------------------------------------------------
-       GSAP ANIMATIONS
-    -------------------------------------------------------- */
-      gsap.registerPlugin(ScrollTrigger);
+      // ─── FORM ───
+      function handleSubmit(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector(".btn-submit");
+        const original = btn.textContent;
+        btn.textContent = "Prenotazione Inviata";
+        btn.style.background = "#4a7c59";
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.style.background = "";
+          e.target.reset();
+        }, 4000);
+      }
 
-      // --- Hero: entrance sequence on load ---
-      const heroTl = gsap.timeline({ delay: 0.2 });
+      // ─── GSAP ───
+      window.addEventListener("load", () => {
+        if (typeof gsap === "undefined") return;
+        gsap.registerPlugin(ScrollTrigger);
 
-      heroTl
-        .to("#heroOrnament", {
+        // Hero entrance
+        gsap.to(".hero-content .gsap-fade-up", {
           opacity: 1,
-          duration: 0.8,
-          ease: "power2.out",
-        })
-        .to(
-          "#heroTitle",
+          y: 0,
+          duration: 1.4,
+          ease: "power3.out",
+          stagger: 0.15,
+          delay: 0.3,
+        });
+
+        // Storia
+        gsap.to(".gsap-slide-left", {
+          scrollTrigger: { trigger: "#storia", start: "top 75%", once: true },
+          opacity: 1,
+          x: 0,
+          duration: 1.2,
+          ease: "power3.out",
+        });
+
+        gsap.to(".gsap-slide-right", {
+          scrollTrigger: { trigger: "#storia", start: "top 75%", once: true },
+          opacity: 1,
+          x: 0,
+          duration: 1.2,
+          ease: "power3.out",
+          delay: 0.15,
+        });
+
+        // Dishes
+        gsap.to("#menu .gsap-stagger-item", {
+          scrollTrigger: { trigger: "#menu", start: "top 75%", once: true },
+          opacity: 1,
+          y: 0,
+          duration: 0.9,
+          ease: "power3.out",
+          stagger: 0.1,
+        });
+
+        // Reviews
+        gsap.to("#ospiti .gsap-stagger-item", {
+          scrollTrigger: { trigger: "#ospiti", start: "top 75%", once: true },
+          opacity: 1,
+          y: 0,
+          duration: 0.9,
+          ease: "power3.out",
+          stagger: 0.15,
+        });
+
+        // Photo break
+        gsap.fromTo(
+          ".photo-break-content",
+          { opacity: 0, y: 20 },
           {
+            scrollTrigger: {
+              trigger: "#photo-break",
+              start: "top 70%",
+              once: true,
+            },
             opacity: 1,
             y: 0,
             duration: 1.2,
             ease: "power3.out",
           },
-          "-=0.3",
-        )
-        .to(
-          "#heroFounded",
-          {
-            opacity: 1,
-            duration: 0.7,
-            ease: "power2.out",
-          },
-          "-=0.5",
-        )
-        .to(
-          "#heroTagline",
-          {
-            opacity: 1,
-            duration: 0.7,
-            ease: "power2.out",
-          },
-          "-=0.4",
-        )
-        .to(
-          "#heroCtas",
-          {
-            opacity: 1,
-            duration: 0.7,
-            ease: "power2.out",
-          },
-          "-=0.3",
         );
 
-      // --- Story section: columns slide in from opposite sides ---
-      gsap.from("#storiaLeft", {
-        scrollTrigger: {
-          trigger: "#la-storia",
-          start: "top 75%",
-          toggleActions: "play none none none",
-        },
-        opacity: 0,
-        x: -50,
-        duration: 1.1,
-        ease: "power3.out",
-      });
-
-      gsap.from("#storiaRight", {
-        scrollTrigger: {
-          trigger: "#la-storia",
-          start: "top 75%",
-          toggleActions: "play none none none",
-        },
-        opacity: 0,
-        x: 50,
-        duration: 1.1,
-        ease: "power3.out",
-      });
-
-      // --- Dish cards: stagger in ---
-      gsap.from("#piattiGrid .piatto-card", {
-        scrollTrigger: {
-          trigger: "#piattiGrid",
-          start: "top 80%",
-          toggleActions: "play none none none",
-        },
-        opacity: 0,
-        y: 36,
-        duration: 0.75,
-        stagger: 0.12,
-        ease: "power3.out",
-      });
-
-      // --- Salone privato: fade in ---
-      gsap.from("#salone-privato .salone-inner > *", {
-        scrollTrigger: {
-          trigger: "#salone-privato",
-          start: "top 75%",
-          toggleActions: "play none none none",
-        },
-        opacity: 0,
-        y: 24,
-        duration: 0.85,
-        stagger: 0.14,
-        ease: "power2.out",
-      });
-
-      // --- Testimonials: stagger in ---
-      gsap.from(".testimonial-card", {
-        scrollTrigger: {
-          trigger: "#testimonials",
-          start: "top 78%",
-          toggleActions: "play none none none",
-        },
-        opacity: 0,
-        y: 28,
-        duration: 0.7,
-        stagger: 0.15,
-        ease: "power3.out",
-      });
-
-      // --- Contact section: split slide ---
-      gsap.from("#vieniLeft", {
-        scrollTrigger: {
-          trigger: "#vieni",
-          start: "top 78%",
-          toggleActions: "play none none none",
-        },
-        opacity: 0,
-        x: -40,
-        duration: 1.0,
-        ease: "power3.out",
-      });
-
-      gsap.from("#vieniRight", {
-        scrollTrigger: {
-          trigger: "#vieni",
-          start: "top 78%",
-          toggleActions: "play none none none",
-        },
-        opacity: 0,
-        x: 40,
-        duration: 1.0,
-        ease: "power3.out",
-      });
-
-      // --- Reservation form: fade up ---
-      gsap.from("#prenotazione form", {
-        scrollTrigger: {
-          trigger: "#prenotazione",
-          start: "top 80%",
-          toggleActions: "play none none none",
-        },
-        opacity: 0,
-        y: 28,
-        duration: 0.9,
-        ease: "power2.out",
-      });
-
-      // --- Footer: fade in ---
-      gsap.from("footer > *", {
-        scrollTrigger: {
-          trigger: "footer",
-          start: "top 90%",
-          toggleActions: "play none none none",
-        },
-        opacity: 0,
-        y: 18,
-        duration: 0.7,
-        stagger: 0.1,
-        ease: "power2.out",
+        // Salone
+        gsap.fromTo(
+          ".salone-inner",
+          { opacity: 0, y: 24 },
+          {
+            scrollTrigger: { trigger: "#salone", start: "top 75%", once: true },
+            opacity: 1,
+            y: 0,
+            duration: 1.1,
+            ease: "power3.out",
+          },
+        );
       });
     </script>
   </body>
